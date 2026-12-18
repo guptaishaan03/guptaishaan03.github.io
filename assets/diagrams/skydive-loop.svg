@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 330" font-family="Verdana, sans-serif">
+  <style>
+    .t { font-size:15px; font-weight:bold; fill:#1a1a1a; text-anchor:middle; }
+    .s { font-size:12px; fill:#555; text-anchor:middle; }
+    .a { stroke:#2b2b2b; stroke-width:2; fill:none; marker-end:url(#ah); }
+    .r { stroke:#c0392b; stroke-width:2; fill:none; stroke-dasharray:6 4; marker-end:url(#ah3); }
+  </style>
+  <defs>
+    <marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2b2b2b"/></marker>
+    <marker id="ah3" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#c0392b"/></marker>
+  </defs>
+
+  <rect x="20" y="60" width="170" height="80" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text class="t" x="105" y="95">1 · PERCEIVE</text>
+  <text class="s" x="105" y="115">stream the screen</text>
+
+  <path class="a" d="M190,100 L245,100"/>
+  <rect x="250" y="60" width="170" height="80" rx="12" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text class="t" x="335" y="95">2 · PLAN</text>
+  <text class="s" x="335" y="115">next best step</text>
+
+  <path class="a" d="M420,100 L475,100"/>
+  <rect x="480" y="60" width="170" height="80" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text class="t" x="565" y="95">3 · ACT</text>
+  <text class="s" x="565" y="115">one tool call</text>
+
+  <path class="a" d="M650,100 L700,100"/>
+  <polygon points="790,45 875,100 790,155 705,100" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text class="t" x="790" y="96">4 · VERIFY</text>
+  <text class="s" x="790" y="115">did it work?</text>
+
+  <path class="a" d="M790,155 L790,215"/>
+  <rect x="690" y="220" width="200" height="62" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text class="t" x="790" y="247">Yes → next step</text>
+  <text class="s" x="790" y="265">or task complete</text>
+
+  <path class="r" d="M705,250 L335,250 L335,145"/>
+  <text class="s" x="430" y="240">No → re-perceive and retry, with the new screen as evidence</text>
+
+  <text class="s" x="470" y="312">The harness is this loop, plus the gates around it — the model only fills in steps 2 and 3</text>
+</svg>
