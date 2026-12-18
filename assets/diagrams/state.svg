@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 300" font-family="Verdana, sans-serif">
+  <style>
+    .t { font-size:15px; font-weight:bold; fill:#1a1a1a; text-anchor:middle; }
+    .s { font-size:12px; fill:#555; text-anchor:middle; }
+    .a { stroke:#2b2b2b; stroke-width:2; fill:none; marker-end:url(#ah); }
+  </style>
+  <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2b2b2b"/></marker></defs>
+
+  <rect x="20" y="30" width="230" height="58" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text class="t" x="135" y="56">Screen state</text>
+  <text class="s" x="135" y="74">what's open, what's changed</text>
+
+  <rect x="20" y="118" width="230" height="58" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text class="t" x="135" y="144">Conversation state</text>
+  <text class="s" x="135" y="162">what you asked, what's clarified</text>
+
+  <rect x="20" y="206" width="230" height="58" rx="10" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+  <text class="t" x="135" y="232">Work history</text>
+  <text class="s" x="135" y="250">what you left off, yesterday</text>
+
+  <path class="a" d="M250,59 L360,120"/><path class="a" d="M250,147 L360,147"/><path class="a" d="M250,235 L360,175"/>
+
+  <rect x="365" y="95" width="230" height="105" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text class="t" x="480" y="132">TASK STATE</text>
+  <text class="s" x="480" y="154">one living model of the job:</text>
+  <text class="s" x="480" y="172">done · doing · still open</text>
+
+  <path class="a" d="M595,147 L665,147"/>
+  <rect x="670" y="95" width="250" height="105" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text class="t" x="795" y="132">Resume + anticipate</text>
+  <text class="s" x="795" y="154">"improve this project" is enough —</text>
+  <text class="s" x="795" y="172">it knows where the work stopped</text>
+
+  <text class="s" x="470" y="288">State is what turns a voice command into a continuation, not a cold start</text>
+</svg>

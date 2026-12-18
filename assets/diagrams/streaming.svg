@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 310" font-family="Verdana, sans-serif">
+  <style>
+    .t { font-size:15px; font-weight:bold; fill:#1a1a1a; }
+    .s { font-size:12px; fill:#555; text-anchor:middle; }
+    .tm { font-size:12px; fill:#555; }
+  </style>
+  <defs><linearGradient id="stream" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#2563eb"/>
+  </linearGradient></defs>
+
+  <text class="t" x="20" y="35">BEFORE — screenshots (poll, wait, repeat)</text>
+  <rect x="20" y="50" width="150" height="80" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+  <text class="s" x="95" y="95">frame 1</text>
+  <rect x="300" y="50" width="150" height="80" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+  <text class="s" x="375" y="95">frame 2</text>
+  <rect x="580" y="50" width="150" height="80" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+  <text class="s" x="655" y="95">frame 3</text>
+  <text class="tm" x="185" y="95">…blind…</text>
+  <text class="tm" x="465" y="95">…blind…</text>
+  <text class="s" x="790" y="82">the agent is blind</text>
+  <text class="s" x="790" y="100">between frames —</text>
+  <text class="s" x="790" y="118">and pays for every gap</text>
+
+  <text class="t" x="20" y="185">SKYDIVE — live stream (continuous video)</text>
+  <rect x="20" y="200" width="710" height="52" rx="10" fill="url(#stream)"/>
+  <text class="s" x="375" y="222" fill="#ffffff" style="fill:#fff;font-weight:bold;">the screen, as a river — every change, as it happens</text>
+  <text class="s" x="375" y="240" fill="#ffffff" style="fill:#fff;">actions run WHILE the model watches</text>
+  <text class="s" x="800" y="222">no gaps,</text>
+  <text class="s" x="800" y="240">no polling tax</text>
+
+  <text class="s" x="470" y="290">Polling asks "what changed?" — streaming already knows</text>
+</svg>

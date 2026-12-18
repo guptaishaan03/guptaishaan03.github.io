@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 360" font-family="Verdana, sans-serif">
+  <style>
+    .t { font-size:15px; font-weight:bold; fill:#1a1a1a; text-anchor:middle; }
+    .s { font-size:12px; fill:#555; text-anchor:middle; }
+    .a { stroke:#2b2b2b; stroke-width:2; fill:none; marker-end:url(#ah); }
+    .g { stroke:#16a34a; stroke-width:2.5; fill:none; marker-end:url(#ahg); }
+    .x { stroke:#c0392b; stroke-width:2; fill:none; stroke-dasharray:5 4; }
+  </style>
+  <defs>
+    <marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2b2b2b"/></marker>
+    <marker id="ahg" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#16a34a"/></marker>
+  </defs>
+
+  <rect x="20" y="120" width="215" height="110" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text class="t" x="127" y="155">You, mid-sentence:</text>
+  <text class="s" x="127" y="180">"We need to improve</text>
+  <text class="s" x="127" y="197">this project…"</text>
+  <text class="s" x="127" y="218">(still speaking)</text>
+
+  <path class="a" d="M235,140 L320,70"/><path class="a" d="M235,175 L320,175"/><path class="a" d="M235,210 L320,280"/>
+
+  <rect x="325" y="35" width="260" height="62" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text class="t" x="455" y="62">Candidate A · fix failing tests</text>
+  <text class="s" x="455" y="81">most obvious — starts now</text>
+
+  <rect x="325" y="144" width="260" height="62" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text class="t" x="455" y="171">Candidate B · update the docs</text>
+  <text class="s" x="455" y="190">plausible — light prep only</text>
+
+  <rect x="325" y="253" width="260" height="62" rx="10" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+  <text class="t" x="455" y="280">Candidate C · refactor module X</text>
+  <text class="s" x="455" y="299">possible — held, not started</text>
+
+  <rect x="640" y="120" width="280" height="110" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text class="t" x="780" y="155">Full context lands:</text>
+  <text class="s" x="780" y="180">"…start with the tests</text>
+  <text class="s" x="780" y="197">I left failing yesterday."</text>
+
+  <path class="g" d="M585,66 L700,120"/>
+  <path class="x" d="M585,175 L700,190"/>
+  <path class="x" d="M585,284 L700,225"/>
+  <text class="s" x="800" y="262">A continues · B and C are dropped</text>
+  <text class="s" x="470" y="345">Speculation buys speed — pruning keeps it honest. Wrong guesses cost prep, never damage</text>
+</svg>

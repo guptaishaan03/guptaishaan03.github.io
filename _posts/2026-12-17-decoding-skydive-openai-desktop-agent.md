@@ -9,7 +9,15 @@ image: /assets/thumbnails/skydive.svg
 
 *By Ishaan Gupta — an AI engineer's breakdown of the product, the system, and the harness underneath it.*
 
-Skydive did not arrive out of nowhere. **It is what you get when five separate lines of AI research all mature in the same decade:** language models that can *see* (GPT-4V, 2023), models that can *call tools* instead of just talking (function calling, 2023), models that can *fetch knowledge* instead of hallucinating it (RAG, 2020), models that can *remember* across a session (long context + memory, 2024), and — the newest piece — **harness engineering**: the discipline of building the loop, the tools, the permissions and the verification around a model so it can act in the real world without breaking things. Add reinforcement learning on real computer tasks, and the pieces finally fit.
+Skydive did not arrive out of nowhere. **It is what you get when five separate lines of AI research all matured in the same decade:**
+
+- **Eyes** — models that can *see* a screen (GPT-4V, 2023)
+- **Hands** — models that *call tools* instead of just talking (function calling, 2023)
+- **Knowledge** — models that *fetch* facts instead of hallucinating them (RAG, 2020)
+- **Memory** — models that *remember* across a session (long context + memory, 2024)
+- **The harness** — the newest piece: the loop, tools, permissions and verification built *around* a model so it can act in the real world without breaking things
+
+Add reinforcement learning on real computer tasks, and the pieces finally fit.
 
 So on **December 14, 2026**, OpenAI shipped the result: **Skydive**, a mode inside the ChatGPT app for Mac where you talk — out loud, hands off the keyboard — and ChatGPT does the clicking and typing while you watch. In OpenAI's demos it drafts email in Gmail, works in **Adobe Illustrator and Premiere Pro**, and plays a browser game in Chrome. Translate that to business: *"Take this footage, cut a 30-second product animation, add the captions, export it"* — or *"Model this part in Blender from the reference image and render three angles"* — becomes a sentence you say, not an afternoon you spend. **That is the shift: the computer's interface is no longer the app. It's the conversation.**
 
@@ -49,9 +57,26 @@ Read it left to right: **you speak → the desktop streams to the model → the 
 
 ## Component by component
 
-**1. Streaming perception.** Every earlier computer-use agent worked from screenshots: act, wait, screenshot, repeat. Skydive replaces that with continuous video — *"Skydive instead sends a live video feed of the entire desktop so the model can see the screen continuously, including while actions are running."* That single change is most of the 17–26× speedup: no dead time between frames, and the model sees animations, loading states and its own cursor moving.
+**1. Streaming perception.** Every earlier computer-use agent worked from screenshots: act, wait, screenshot, repeat. Skydive replaces that with continuous video — *"Skydive instead sends a live video feed of the entire desktop so the model can see the screen continuously, including while actions are running."*
 
-**2. Streaming voice + speculative start.** Your voice arrives as a stream, not a finished recording — so the agent begins step 1 on a partial instruction, the way a good human assistant starts moving when they hear *"open the Q3 deck and—"*. Risky if unchecked; powerful because most first steps (open the app, find the file) are reversible.
+![Screenshots poll and wait; a stream just flows](/assets/diagrams/streaming.svg)
+
+That single change is most of the 17–26× speedup:
+
+- **No blind gaps** — the model sees animations, loading spinners, its own cursor
+- **No polling tax** — it never pays to ask "what changed?"; the change arrives
+- **Actions overlap perception** — it watches *while* it acts, like you do
+
+**2. Streaming voice + speculative start.** Your voice arrives as a stream, not a finished recording — so Skydive starts *thinking and moving* on a **half-finished sentence**, the way a sharp human assistant does. Say *"we need to improve this project…"* and, in the background, it is already:
+
+- **Classifying** what you most likely mean, from the screen and your history
+- **Spinning up candidate threads** — the obvious ways this project gets improved (fix the failing tests, update the docs, refactor the module)
+- **Starting the most obvious one** — especially the work you *left off before*
+- **Holding the rest as light prep**, not commitments
+
+Then your sentence lands — *"…start with the tests I left failing yesterday"* — and it **prunes**: the non-plausible candidates are dropped, the confirmed one continues at full speed. Speculation buys the speed; pruning keeps it honest. A wrong guess costs a little prep work, never damage, because nothing irreversible runs on half a sentence.
+
+![Speculative branches: start on half a sentence, prune when the full context lands](/assets/diagrams/speculation.svg)
 
 **3. The planner.** GPT-6.1 Terra reads the stream plus your instruction and decides the *next* action — not a 40-step script written in advance. Planning one step at a time is what lets it survive the reality that apps are slow, dialogs appear, and screens never match the plan.
 
@@ -61,13 +86,21 @@ Read it left to right: **you speak → the desktop streams to the model → the 
 
 **6. Safety gates.** Skydive pauses before irreversible actions — sending a message, permanently deleting a file — and stops instantly on Esc Esc or a mouse grab. Its two permissions (see everything, click anywhere) are total, so the gates are not decoration. Prompt injection — instructions hidden in a web page, now with a cursor attached — is the open problem here.
 
-**7. Context + memory.** What's on screen, what you asked, what's already done. Without a maintained task state, a streaming agent is a goldfish with a mouse.
+**7. Context, memory + state management.** The quiet superpower. Skydive maintains a living **task state** — what's on screen, what you asked, what's done, what's still open, and what you were doing *before this session*.
+
+![Three state feeds into one task state — that's what makes resumption possible](/assets/diagrams/state.svg)
+
+That's how *"improve this project"* can be a complete instruction: **state turns a vague command into a continuation.** The agent doesn't cold-start; it resumes — picks up the failing tests from yesterday, not a generic checklist. Every serious agent system ends up here: the model is stateless, so the *harness* must own the state.
 
 ## The real subject: the harness
 
 ![The perceive-plan-act-verify loop at Skydive's core](/assets/diagrams/skydive-loop.svg)
 
-Strip the launch video down and Skydive is a loop: **perceive → plan → act → verify**, repeated, with gates. The model only fills two of the four steps. Everything else — streaming, tools, retries, permissions, verification, the kill switch — is **harness**: the engineered system around the model. This is the same lesson ML platforms learned a decade ago, twice over:
+Strip the launch video down and Skydive is a loop: **perceive → plan → act → verify**, repeated, with gates. The model only fills two of the four steps. Everything else — streaming, tools, retries, permissions, verification, the kill switch — is **harness**: the engineered system around the model. Broken into parts, it looks like this:
+
+![The harness in six layers — the model is one of them](/assets/diagrams/harness-parts.svg)
+
+This is the same lesson ML platforms learned a decade ago, twice over:
 
 > "Many applications today are data-intensive, as opposed to compute-intensive."
 > — Martin Kleppmann, *Designing Data-Intensive Applications* (2017). Skydive is the agent version: the bottleneck is no longer the model's intelligence, it's the **data path** — how fast and how faithfully the screen reaches the model.
@@ -82,18 +115,64 @@ Strip the launch video down and Skydive is a loop: **perceive → plan → act �
 | Lesson | In Skydive | Source |
 |---|---|---|
 | Optimize the data path, not just the model | Screenshots → live stream = 17–26× | Kleppmann, DDIA |
+| **Stream, don't poll** | Continuous video + voice streams replace request/response at every boundary — perception, speech, even thinking runs *while* input is still arriving | Streaming systems design (Kafka-era) |
+| **Route models by step, not by ego** | A fast, cheaper tier handles the high-frequency loop; heavy reasoning is spent only where a step actually needs it. Cost and latency are per-step decisions | Huyen, *AI Engineering* — model routing |
+| **Speculate, then prune** | Start candidate work on partial input; drop branches the moment full context kills them — CPU branch prediction, applied to tasks | Computer architecture, by analogy |
+| **The harness owns the state** | Task state (done / doing / open + your work history) is maintained outside the stateless model — that's what makes resumption and anticipation possible | Kleppmann, DDIA — state and derived data |
 | The system around the model is the product | Same Terra model, new harness | Sculley et al., 2015 |
 | Design for failure, verify every step | Perceive-after-act loop, retries | Chip Huyen, *Designing ML Systems* |
 | Least privilege + human gates on irreversibles | Pause before send/delete, Esc Esc | Every safety system ever shipped |
 | Small, sharp tool surfaces beat general ones | Click/type/key/scroll + overlay | Unix philosophy, applied to agents |
 
-## Where this goes next — my predictions
+Two of these deserve emphasis, because they're the ones people miss:
 
-Product history says the pattern is: research preview → folded into the flagship → becomes the default interface. Operator took 6 months to become ChatGPT agent; Sky took 14 months to become Skydive. So: **(1)** Skydive-class control arrives on Windows and inside every major OS within a year — the OS *is* the final app store for agents. **(2)** The next fight is not model quality, it's **harness quality**: verification, permissions, and audit trails — enterprises will buy the harness with the best brakes, not the fastest engine. **(3)** Voice-first, guide-first interaction becomes the onboarding layer for complex professional software — the manual becomes a conversation. **(4)** Specialist harnesses follow: one tuned for creative suites, one for finance ops, one for engineering — each with its own tools and gates, all renting the same models.
+- **Streaming is an architecture, not a feature.** Once perception is a stream, everything downstream changes shape: planning becomes continuous, verification is free (the result is already on screen), and "latency" stops being a model property and becomes a *pipeline* property.
+- **Cheap-fast + expensive-slow is the default shape now.** A desktop agent makes hundreds of micro-decisions a minute. Running the biggest model on all of them is like hiring a surgeon to open your mail. The harness routes: fast tier for the loop, frontier tier for the hard calls.
+
+## Where this goes next — the products that could come
+
+Not "Skydive, but better." Based on where the technology is heading, these are the **new products** this unlocks:
+
+- **The OS agent layer** — every operating system ships with a resident agent that sees the screen and acts across apps; "installing software" starts to mean "giving your agent a new skill"
+- **Mission-control for agents** — a supervision product: ten agents working in parallel across your machines, one dashboard of what each is doing, what it's waiting on, and what it changed
+- **The work-resumption assistant** — a product whose whole job is continuity: it tracks every open loop across your apps and, each morning, has the obvious next steps already prepped
+- **Natural-language automation builders** — describe a workflow once ("every Friday, pull these numbers into that deck") and get a permanent, scheduled automation — Shortcuts, rebuilt by conversation
+- **Creative-suite co-workers** — vertical products for video, design and 3D: an agent that lives inside Premiere or Blender, takes voice direction, and produces draft cuts and renders for review
+- **Ops agents for business teams** — sales, finance and support versions that work the CRM, the spreadsheet and the inbox as one continuous task, with approval gates a manager can audit
+- **Agent app stores** — a marketplace of pre-built harnesses: tools, gates and evals packaged per profession, all renting the same underlying models
+- **Guide-mode tutors** — software that teaches by pointing at your actual screen and your actual file, instead of a help article about someone else's
+
+The pattern in every one of them: **the model is rented; the product is the harness, the state, and the trust.**
 
 ## My own build: skydive-harness
 
-I didn't just want to write about this — I've been building my own version to learn where the hard parts actually are. [**skydive-harness**](https://github.com/guptaishaan03/skydive-harness) is a model-agnostic, voice-first desktop harness: change-triggered perception, click/type/key/scroll action tools, a **verify-every-step loop**, safety gates that default-deny send/delete/pay/submit, and speculative execution on partial speech — routed through my own [LLM gateway](https://github.com/guptaishaan03/llm-gateway), and measured on a fixed 10-task benchmark that includes a fully hands-free accessibility scenario. Building it taught me the same lesson Skydive's architecture teaches: **the loop and the gates are the product; the model is a component.** Current state, honestly: the perceive-act-verify loop is proven end to end (5/5 on the benchmark's first task, fault-injection caught by verification and passed on retry, 100+ tests, CI green) — real-desktop grounding is the frontier I'm on now.
+I didn't just want to write about this — I've been building my own version, to learn where the hard parts actually are.
+
+### What it is
+
+[**skydive-harness**](https://github.com/guptaishaan03/skydive-harness) — a model-agnostic, voice-first desktop harness, inspired by the same ideas Skydive ships.
+
+### How it's built
+
+- **Perception** — change-triggered: the screen is only re-read when something actually changed
+- **Action tools** — click · type · key · scroll, nothing more
+- **Verify-every-step loop** — every action is checked against the new screen before the next one
+- **Safety gates** — send / delete / pay / submit are **default-denied** until a human approves
+- **Speculative execution** — starts on partial speech, prunes as the instruction completes
+- **Routing** — all model calls go through my own [LLM gateway](https://github.com/guptaishaan03/llm-gateway)
+- **Measurement** — a fixed 10-task benchmark, including a fully hands-free accessibility scenario
+
+### Honest state of the build
+
+- ✅ Perceive → act → verify loop proven end to end
+- ✅ Benchmark task 1: **5/5 runs**
+- ✅ Fault injection (a dropped type action) caught by verification, passed on retry
+- ✅ **100+ tests, CI green**
+- 🔨 Current frontier: real-desktop grounding — the loop is proven, the real screen is next
+
+### The lesson it taught me
+
+**The loop and the gates are the product. The model is a component.** Skydive's architecture says the same thing at a billion-dollar scale.
 
 ## Read next
 
