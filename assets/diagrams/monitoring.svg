@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 300" font-family="Verdana, sans-serif">
+  <style>
+    .t { font-size:15px; font-weight:bold; fill:#1a1a1a; text-anchor:middle; }
+    .s { font-size:12px; fill:#555; text-anchor:middle; }
+    .a { stroke:#2b2b2b; stroke-width:2; fill:none; marker-end:url(#ah); }
+    .fb { stroke:#b3541e; stroke-width:2; fill:none; stroke-dasharray:6 4; marker-end:url(#ah2); }
+    .fl { font-size:13px; fill:#b3541e; text-anchor:middle; font-style:italic; }
+  </style>
+  <defs>
+    <marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2b2b2b"/></marker>
+    <marker id="ah2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#b3541e"/></marker>
+  </defs>
+
+  <circle cx="95" cy="90" r="58" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text class="t" x="95" y="86">Live</text><text class="t" x="95" y="106">predictions</text>
+
+  <path class="a" d="M153,90 L215,90"/>
+  <path d="M220,55 h170 a28,10 0 0 1 0,20 h-170 a28,10 0 0 1 0,-20" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+  <path d="M220,55 v70 a28,10 0 0 0 170,0 v-70" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+  <text class="t" x="305" y="88">Prediction log</text>
+  <text class="s" x="305" y="108">a sample is recorded</text>
+
+  <path class="a" d="M390,90 L455,90"/>
+  <polygon points="565,30 655,90 565,150 475,90" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text class="t" x="565" y="86">Compare vs</text><text class="t" x="565" y="106">reality</text>
+
+  <path class="a" d="M655,90 L715,90"/>
+  <rect x="720" y="40" width="195" height="100" rx="10" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+  <text class="t" x="817" y="72">Metrics + alerts</text>
+  <text class="s" x="817" y="94">R² · RMSE · MAE</text>
+  <text class="s" x="817" y="112">drift caught early</text>
+
+  <path class="fb" d="M817,140 L817,215 L95,215 L95,150"/>
+  <text class="fl" x="460" y="242">accuracy drops → alert the team → retrain before users notice</text>
+  <text class="s" x="470" y="272">Pipeline health is monitored too — bad data breaks good models</text>
+</svg>

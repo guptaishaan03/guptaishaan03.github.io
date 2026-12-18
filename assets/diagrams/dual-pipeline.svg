@@ -28,6 +28,6 @@
   <rect class="box fs" x="330" y="218" width="280" height="62" rx="10"/>
   <text class="t" x="470" y="244">FEATURE STORE</text>
   <text class="s" x="470" y="264">one canonical feature, defined once, reused by every team</text>
-  <path class="a" d="M470,280 L470,306"/>
-  <text class="t" x="470" y="328">Models read the same features in training and in production</text>
+  <path class="a" d="M470,280 L470,304"/>
+  <text class="t" x="470" y="326">Same features in training and production</text>
 </svg>

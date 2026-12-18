@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 360" font-family="Verdana, sans-serif">
+  <style>
+    .t { font-size:15px; font-weight:bold; fill:#1a1a1a; text-anchor:middle; }
+    .s { font-size:12px; fill:#555; text-anchor:middle; }
+    .a { stroke:#2b2b2b; stroke-width:2; fill:none; marker-end:url(#ah); }
+  </style>
+  <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2b2b2b"/></marker></defs>
+
+  <polygon points="60,40 250,40 225,105 35,105" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text class="t" x="142" y="68">Model config file</text>
+  <text class="s" x="142" y="88">type · params · features · compute</text>
+
+  <path class="a" d="M250,72 L330,72"/>
+  <rect x="335" y="35" width="270" height="76" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text class="t" x="470" y="66">Distributed training cluster</text>
+  <text class="s" x="470" y="86">YARN / Mesos · billions of samples</text>
+
+  <path class="a" d="M605,72 L690,72"/>
+  <circle cx="775" cy="72" r="48" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text class="t" x="775" y="68">Trained</text><text class="t" x="775" y="88">model</text>
+
+  <rect x="35" y="150" width="420" height="180" rx="12" fill="#fdfdf8" stroke="#ea580c" stroke-width="2"/>
+  <text class="t" x="245" y="178">Hyperparameter search</text>
+  <rect x="60" y="195" width="105" height="42" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/><text class="s" x="112" y="221">run A</text>
+  <rect x="180" y="195" width="105" height="42" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/><text class="s" x="232" y="221">run B</text>
+  <rect x="300" y="195" width="105" height="42" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/><text class="s" x="352" y="221">run C</text>
+  <text class="s" x="245" y="268">many jobs in parallel,</text>
+  <text class="s" x="245" y="286">best configuration wins</text>
+  <text class="s" x="245" y="310">no hand-tuning</text>
+
+  <rect x="485" y="150" width="420" height="180" rx="12" fill="#fdfdf8" stroke="#7c3aed" stroke-width="2"/>
+  <text class="t" x="695" y="178">Partitioned models</text>
+  <rect x="510" y="195" width="105" height="42" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/><text class="s" x="562" y="221">New York</text>
+  <rect x="630" y="195" width="105" height="42" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/><text class="s" x="682" y="221">Mumbai</text>
+  <rect x="750" y="195" width="105" height="42" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/><text class="s" x="802" y="221">SF</text>
+  <text class="s" x="695" y="268">one model per city, trained on local data</text>
+  <text class="s" x="695" y="292">too little data in a partition?</text>
+  <text class="t" x="695" y="314">fall back to the parent model</text>
+</svg>

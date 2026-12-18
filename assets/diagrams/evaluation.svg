@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 330" font-family="Verdana, sans-serif">
+  <style>
+    .t { font-size:15px; font-weight:bold; fill:#1a1a1a; text-anchor:middle; }
+    .s { font-size:12px; fill:#555; text-anchor:middle; }
+    .tl { font-size:14px; font-weight:bold; fill:#1a1a1a; }
+    .sl { font-size:12px; fill:#555; }
+    .a { stroke:#2b2b2b; stroke-width:2; fill:none; marker-end:url(#ah); }
+  </style>
+  <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2b2b2b"/></marker></defs>
+
+  <path d="M60,70 h260 a32,11 0 0 1 0,22 h-260 a32,11 0 0 1 0,-22" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <path d="M60,70 v150 a32,11 0 0 0 260,0 v-150" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text class="t" x="190" y="130">MODEL</text>
+  <text class="t" x="190" y="152">REPOSITORY</text>
+  <text class="s" x="190" y="176">every model, versioned</text>
+  <text class="s" x="190" y="194">(backed by Cassandra)</text>
+
+  <path class="a" d="M320,95 L430,55"/><path class="a" d="M320,130 L430,125"/>
+  <path class="a" d="M320,165 L430,195"/><path class="a" d="M320,200 L430,265"/>
+
+  <rect x="435" y="25" width="470" height="58" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text class="tl" x="455" y="50">1 · Training metadata</text>
+  <text class="sl" x="455" y="70">who trained it, when, full configuration</text>
+
+  <rect x="435" y="95" width="470" height="58" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text class="tl" x="455" y="120">2 · Data references</text>
+  <text class="sl" x="455" y="140">datasets, feature distributions, importance plots</text>
+
+  <rect x="435" y="165" width="470" height="58" rx="10" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+  <text class="tl" x="455" y="190">3 · Performance metrics</text>
+  <text class="sl" x="455" y="210">ROC / PR curves, error percentiles, residual plots</text>
+
+  <rect x="435" y="235" width="470" height="58" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text class="tl" x="455" y="260">4 · Artifacts</text>
+  <text class="sl" x="455" y="280">full learned parameters + summary statistics</text>
+
+  <text class="s" x="470" y="320">Hundreds of models never ship — the repository turns them into knowledge, not waste</text>
+</svg>

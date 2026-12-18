@@ -1,31 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 300" font-family="Verdana, sans-serif">
   <style>
     .box { fill:#fdfdf8; stroke:#2b2b2b; stroke-width:2; }
-    .t { font-size:16px; font-weight:bold; fill:#1a1a1a; text-anchor:middle; }
+    .t { font-size:15px; font-weight:bold; fill:#1a1a1a; text-anchor:middle; }
     .s { font-size:12.5px; fill:#555; text-anchor:middle; }
     .a { stroke:#2b2b2b; stroke-width:2; fill:none; marker-end:url(#ah); }
   </style>
   <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2b2b2b"/></marker></defs>
 
-  <rect class="box" x="345" y="15" width="250" height="58" rx="10"/>
+  <rect class="box" x="345" y="15" width="250" height="58" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
   <text class="t" x="470" y="41">MODEL REPOSITORY</text>
   <text class="s" x="470" y="59">every model, versioned, with its full record</text>
 
   <path class="a" d="M420,73 L160,120"/><path class="a" d="M470,73 L470,120"/><path class="a" d="M520,73 L780,120"/>
 
-  <rect class="box" x="30" y="125" width="260" height="120" rx="10"/>
+  <rect class="box" x="30" y="125" width="260" height="120" rx="10" fill="#dbeafe" stroke="#2563eb"/>
   <text class="t" x="160" y="152">OFFLINE</text>
   <text class="s" x="160" y="176">Spark job scores huge datasets</text>
   <text class="s" x="160" y="196">in bulk, on a schedule</text>
   <text class="s" x="160" y="224">Nightly driver-churn forecast</text>
 
-  <rect class="box" x="340" y="125" width="260" height="120" rx="10"/>
+  <rect class="box" x="340" y="125" width="260" height="120" rx="10" fill="#ffedd5" stroke="#ea580c"/>
   <text class="t" x="470" y="152">ONLINE</text>
   <text class="s" x="470" y="176">Prediction service cluster,</text>
   <text class="s" x="470" y="196">one network call per prediction</text>
   <text class="s" x="470" y="224">UberEATS delivery ETA, live</text>
 
-  <rect class="box" x="650" y="125" width="260" height="120" rx="10"/>
+  <rect class="box" x="650" y="125" width="260" height="120" rx="10" fill="#dcfce7" stroke="#16a34a"/>
   <text class="t" x="780" y="152">LIBRARY</text>
   <text class="s" x="780" y="176">Model embedded as a JAR</text>
   <text class="s" x="780" y="196">inside the calling service</text>

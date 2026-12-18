@@ -20,6 +20,8 @@ Before 2015, Uber was growing explosively — new cities, new products — but i
 - **No standardization.** No unified pipelines, no shared way to track experiments or store results.
 - **No prioritization.** A model worth $10 got the same attention as one driving $10M.
 
+![ML at Uber before the platform: four anti-patterns](/assets/diagrams/chaos.svg)
+
 **The result was the classic ML anti-pattern stack: ad-hoc workflows, duplicated effort, and models nobody could reproduce or scale.** MLOps barely existed as a discipline — but at millions of trips a day, Uber couldn't wait for the tooling industry to catch up. It built the platform itself.
 
 ## The fix: one workflow, six steps
@@ -56,6 +58,8 @@ Uber then serves online features two ways, depending on how fast each feature ch
 
 Teams kept rebuilding the same features — *average restaurant prep time* is useful for ETA prediction **and** restaurant ranking **and** dispatch. So Uber built a **Feature Store**: a central registry where a feature is published once, with an owner, a description, and an SLA — and any team can consume it by referencing its canonical name in a model config.
 
+![The Feature Store: publish once, consume everywhere](/assets/diagrams/feature-store.svg)
+
 **This is the single most copied idea in the whole platform.** It is why "feature store" is now a product category. Reuse killed duplication, and — just as important — the *same* feature definition serves training and production, which removes an entire class of train/serve skew bugs.
 
 ## Step 2 — Train models: configuration in, distributed job out
@@ -63,6 +67,8 @@ Teams kept rebuilding the same features — *average restaurant prep time* is us
 Training in Michelangelo is **offline and distributed**, across clusters managed by YARN or Mesos, and supports everything from decision trees and k-means to time-series models and deep neural networks, on billions of samples.
 
 Every job starts from a **model configuration file**: model type, hyperparameters, feature transformations (written in a DSL), and compute resources. Submit the config, and the platform launches and manages the distributed job. Two features make training smarter than the default "run it and see":
+
+![Training: config in, distributed job out — with hyperparameter search and partitioned models](/assets/diagrams/training.svg)
 
 - **Hyperparameter search.** Instead of hand-tuning learning rates and tree depths, the platform runs many jobs in parallel and selects the best-performing configuration automatically.
 - **Partitioned models.** ETA patterns in New York are not ETA patterns in Mumbai. Training data can be split by a user-defined key (like city) so each partition gets its own model — and **if a partition has too little data, it falls back to a parent model** (state or country level). Local accuracy where data supports it, global robustness where it doesn't.
@@ -72,6 +78,8 @@ Jobs can be launched and watched from a web UI or driven entirely through APIs �
 ## Step 3 — Evaluate models: every experiment becomes an asset
 
 Uber's teams train **hundreds of models that never reach production.** Michelangelo treats those "failures" as institutional knowledge instead of waste. Every trained model is stored as a **versioned object in a Model Repository** (backed by Cassandra), with a complete record:
+
+![What the Model Repository keeps for every model](/assets/diagrams/evaluation.svg)
 
 - **Training metadata** — who trained it, when, and the full configuration
 - **Data references** — links to the training/test datasets, feature distributions, and feature-importance analysis (partial dependence plots, histograms)
@@ -110,6 +118,8 @@ Scaling itself is almost boring — deliberately. **Models are stateless and sha
 ## Step 6 — Monitor predictions: models rot, pipelines break
 
 A model is trained on yesterday's world. Traffic, weather, driver supply, and demand all move — and **if a data pipeline silently degrades, even a perfect model produces garbage.** So Michelangelo monitors both:
+
+![Monitoring: log predictions, compare against reality, alert and retrain](/assets/diagrams/monitoring.svg)
 
 - **Prediction logging** — a sample of predictions is logged and later compared against what actually happened, catching accuracy drift early
 - **Metrics tracking** — regression models are followed on R², RMSE, and MAE, wired into Uber's monitoring and alerting, so teams see trends and get paged before users do

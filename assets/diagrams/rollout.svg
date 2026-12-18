@@ -8,22 +8,22 @@
   </style>
   <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2b2b2b"/></marker></defs>
 
-  <rect class="box" x="20" y="70" width="170" height="70" rx="10"/>
+  <rect class="box" x="20" y="70" width="170" height="70" rx="10" fill="#dbeafe" stroke="#2563eb"/>
   <text class="t" x="105" y="100">Live traffic</text>
   <text class="s" x="105" y="120">feature vectors + tag</text>
 
   <path class="a" d="M190,92 L320,62"/><path class="a" d="M190,118 L320,152"/>
 
-  <rect class="box" x="325" y="30" width="240" height="62" rx="10"/>
-  <text class="t" x="445" y="57">Model v1 — tag: "eta-prod"</text>
-  <text class="s" x="445" y="76">proven in production</text>
+  <rect class="box" x="325" y="30" width="240" height="62" rx="10" fill="#ffedd5" stroke="#ea580c"/>
+  <text class="t" x="445" y="55">Model v1</text>
+  <text class="s" x="445" y="75">tag: "eta-prod" · proven</text>
 
   <rect class="box new" x="325" y="125" width="240" height="62" rx="10"/>
-  <text class="t" x="445" y="152">Model v2 — own UUID</text>
-  <text class="s" x="445" y="171">starts at a small % of traffic</text>
+  <text class="t" x="445" y="150">Model v2</text>
+  <text class="s" x="445" y="170">own UUID · small % of traffic</text>
 
   <path class="a" d="M565,61 L700,61"/><path class="a" d="M565,156 L700,156"/>
-  <rect class="box" x="705" y="30" width="215" height="62" rx="10"/>
+  <rect class="box" x="705" y="30" width="215" height="62" rx="10" fill="#fce7f3" stroke="#db2777"/>
   <text class="t" x="812" y="57">Compare live metrics</text>
   <text class="s" x="812" y="76">accuracy, latency, errors</text>
   <rect class="box new" x="705" y="125" width="215" height="62" rx="10"/>

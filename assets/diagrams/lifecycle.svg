@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 210" font-family="Verdana, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 215" font-family="Verdana, sans-serif">
   <style>
-    .box { fill:#fdfdf8; stroke:#2b2b2b; stroke-width:2; rx:10; }
-    .t { font-size:17px; font-weight:bold; fill:#1a1a1a; text-anchor:middle; }
-    .s { font-size:12.5px; fill:#555; text-anchor:middle; }
+    .t { font-size:15px; font-weight:bold; fill:#1a1a1a; text-anchor:middle; }
     .a { stroke:#2b2b2b; stroke-width:2; fill:none; marker-end:url(#ah); }
     .fb { stroke:#b3541e; stroke-width:2; fill:none; stroke-dasharray:6 4; marker-end:url(#ah2); }
     .fl { font-size:13px; fill:#b3541e; text-anchor:middle; font-style:italic; }
@@ -11,16 +9,14 @@
     <marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2b2b2b"/></marker>
     <marker id="ah2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#b3541e"/></marker>
   </defs>
-  <g>
-    <rect class="box" x="10"  y="30" width="135" height="64" rx="10"/><text class="t" x="77"  y="58">1. Manage</text><text class="t" x="77" y="78">Data</text>
-    <rect class="box" x="170" y="30" width="135" height="64" rx="10"/><text class="t" x="237" y="58">2. Train</text><text class="t" x="237" y="78">Models</text>
-    <rect class="box" x="330" y="30" width="135" height="64" rx="10"/><text class="t" x="397" y="58">3. Evaluate</text><text class="t" x="397" y="78">Models</text>
-    <rect class="box" x="490" y="30" width="135" height="64" rx="10"/><text class="t" x="557" y="58">4. Deploy</text><text class="t" x="557" y="78">Models</text>
-    <rect class="box" x="650" y="30" width="135" height="64" rx="10"/><text class="t" x="717" y="58">5. Make</text><text class="t" x="717" y="78">Predictions</text>
-    <rect class="box" x="795" y="30" width="135" height="64" rx="10"/><text class="t" x="862" y="58">6. Monitor</text><text class="t" x="862" y="78">Predictions</text>
-    <path class="a" d="M145,62 L168,62"/><path class="a" d="M305,62 L328,62"/><path class="a" d="M465,62 L488,62"/>
-    <path class="a" d="M625,62 L648,62"/><path class="a" d="M785,62 L793,62"/>
-    <path class="fb" d="M862,94 L862,150 L237,150 L237,96"/>
-    <text class="fl" x="550" y="172">monitoring feeds back into retraining — the loop never stops</text>
-  </g>
+  <rect x="8"   y="30" width="142" height="66" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text class="t" x="79"  y="59">1. Manage</text><text class="t" x="79" y="79">Data</text>
+  <rect x="172" y="30" width="142" height="66" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/><text class="t" x="243" y="59">2. Train</text><text class="t" x="243" y="79">Models</text>
+  <rect x="336" y="30" width="142" height="66" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text class="t" x="407" y="59">3. Evaluate</text><text class="t" x="407" y="79">Models</text>
+  <rect x="500" y="30" width="142" height="66" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text class="t" x="571" y="59">4. Deploy</text><text class="t" x="571" y="79">Models</text>
+  <rect x="664" y="30" width="142" height="66" rx="10" fill="#fce7f3" stroke="#db2777" stroke-width="2"/><text class="t" x="735" y="59">5. Make</text><text class="t" x="735" y="79">Predictions</text>
+  <rect x="828" y="30" width="142" height="66" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/><text class="t" x="899" y="59">6. Monitor</text><text class="t" x="899" y="79">Predictions</text>
+  <path class="a" d="M150,63 L170,63"/><path class="a" d="M314,63 L334,63"/><path class="a" d="M478,63 L498,63"/>
+  <path class="a" d="M642,63 L662,63"/><path class="a" d="M806,63 L826,63"/>
+  <path class="fb" d="M899,96 L899,152 L243,152 L243,98"/>
+  <text class="fl" x="571" y="176">monitoring feeds back into retraining — the loop never stops</text>
 </svg>

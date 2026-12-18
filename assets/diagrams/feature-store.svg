@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 320" font-family="Verdana, sans-serif">
+  <style>
+    .t { font-size:15px; font-weight:bold; fill:#1a1a1a; text-anchor:middle; }
+    .s { font-size:12px; fill:#555; text-anchor:middle; }
+    .a { stroke:#2b2b2b; stroke-width:2; fill:none; marker-end:url(#ah); }
+  </style>
+  <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2b2b2b"/></marker></defs>
+
+  <text class="t" x="130" y="30">Teams publish once</text>
+  <polygon points="130,48 205,78 205,128 130,158 55,128 55,78" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text class="t" x="130" y="100">ETA team</text><text class="s" x="130" y="120">prep-time feature</text>
+  <polygon points="130,178 205,208 205,258 130,288 55,258 55,208" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text class="t" x="130" y="230">Pricing team</text><text class="s" x="130" y="250">demand feature</text>
+
+  <path d="M330,60 h280 a35,12 0 0 1 0,24 h-280 a35,12 0 0 1 0,-24" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <path d="M330,60 v190 a35,12 0 0 0 280,0 v-190" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text class="t" x="470" y="140">FEATURE STORE</text>
+  <text class="s" x="470" y="163">canonical name + owner</text>
+  <text class="s" x="470" y="181">description + SLA</text>
+
+  <path class="a" d="M205,103 L345,120"/><path class="a" d="M205,233 L345,190"/>
+
+  <text class="t" x="800" y="30">Any team consumes</text>
+  <rect x="700" y="55" width="210" height="56" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text class="t" x="805" y="80">ETA prediction</text><text class="s" x="805" y="98">references the name</text>
+  <rect x="700" y="135" width="210" height="56" rx="10" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+  <text class="t" x="805" y="160">Restaurant ranking</text><text class="s" x="805" y="178">same feature, free</text>
+  <rect x="700" y="215" width="210" height="56" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+  <text class="t" x="805" y="240">Dispatch</text><text class="s" x="805" y="258">same feature, free</text>
+  <path class="a" d="M610,120 L698,90"/><path class="a" d="M610,160 L698,163"/><path class="a" d="M610,200 L698,238"/>
+
+  <text class="s" x="470" y="308">Define it once — reuse it everywhere, identical in training and production</text>
+</svg>
