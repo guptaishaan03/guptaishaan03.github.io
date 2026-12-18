@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Inside AML: What I Learned Building an AI Investigation Agent"
-date: 2026-12-17 19:15:00 -0800
+date: 2026-12-17 19:00:00 -0800
 categories: aml
 thumbnail: /assets/thumbnails/aml.svg
 excerpt: "Anti-money-laundering teams drown in alerts that are 90%+ false. I built an investigation agent to learn this industry from the inside — the business process, the people, the stakes — and found out exactly where AI fits, and where it must never sit."
