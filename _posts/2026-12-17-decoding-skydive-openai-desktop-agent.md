@@ -9,30 +9,21 @@ image: /assets/thumbnails/skydive.svg
 
 *By Ishaan Gupta — an AI engineer's breakdown of the product, the system, and the harness underneath it.*
 
-Skydive did not arrive out of nowhere. **It is what you get when five separate lines of AI research all matured in the same decade:**
+**Your Mac just got a driver.**
 
-- **Eyes** — models that can *see* a screen (GPT-4V, 2023)
-- **Hands** — models that *call tools* instead of just talking (function calling, 2023)
-- **Knowledge** — models that *fetch* facts instead of hallucinating them (RAG, 2020)
-- **Memory** — models that *remember* across a session (long context + memory, 2024)
-- **The harness** — the newest piece: the loop, tools, permissions and verification built *around* a model so it can act in the real world without breaking things
+You talk. It clicks, types, and finishes the work — while you watch, hands off the keyboard.
 
-Add reinforcement learning on real computer tasks, and the pieces finally fit.
+That became possible because five things matured at the same time:
 
-So on **December 14, 2026**, OpenAI shipped the result: **Skydive**, a mode inside the ChatGPT app for Mac where you talk — out loud, hands off the keyboard — and ChatGPT does the clicking and typing while you watch. In OpenAI's demos it drafts email in Gmail, works in **Adobe Illustrator and Premiere Pro**, and plays a browser game in Chrome. Translate that to business: *"Take this footage, cut a 30-second product animation, add the captions, export it"* — or *"Model this part in Blender from the reference image and render three angles"* — becomes a sentence you say, not an afternoon you spend. **That is the shift: the computer's interface is no longer the app. It's the conversation.**
+- **Eyes** — models that can see a screen
+- **Hands** — models that can call tools, not just talk
+- **Knowledge** — models that fetch facts instead of guessing (RAG)
+- **Memory** — models that remember across a session
+- **The harness** — the loop, tools, permissions and checks built *around* the model
 
-## The road here, in numbers
+On **December 14, 2026**, OpenAI put them together and shipped **Skydive**. In its demos, Skydive works inside **Premiere Pro** and Illustrator, drafts email, and plays a browser game. In business terms: *"cut this footage into a 30-second product animation, caption it, export it"* — or *"model this part in Blender and render three angles"* — is now **a sentence you say, not an afternoon you spend.**
 
-| Year | Milestone | Why it mattered |
-|---|---|---|
-| 2020 | RAG paper (Lewis et al.) | Models could look things up instead of guessing |
-| 2022 | ReAct | Reasoning and acting interleaved in one loop |
-| 2023 | Function calling + GPT-4V | Tool use became an API; models gained eyes |
-| 2024 | Anthropic Computer Use | First mainstream "model drives the GUI" demo |
-| Jan 2025 | OpenAI Operator / CUA | **38.1%** on OSWorld (humans: 72.4%), **87%** on WebVoyager |
-| Jul 2025 | ChatGPT agent | Operator folded into ChatGPT, with a virtual computer |
-| Oct 2025 | OpenAI acquires **Sky** | The Workflow/Shortcuts team's Mac interface joins OpenAI |
-| Dec 2026 | **Skydive** | Streaming perception + voice + harness, in the ChatGPT Mac app |
+**The interface is no longer the app. It's the conversation.**
 
 ## What Skydive is, in one paragraph
 
