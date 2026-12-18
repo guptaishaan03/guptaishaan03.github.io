@@ -1,0 +1,16 @@
+title: Ishaan Gupta
+author: Ishaan Gupta
+description: "AI Engineer @ Affiliati. Writing on production ML and agent systems: MLOps, LLM gateways, evals, and what actually survives contact with real users."
+theme: minima
+url: "https://guptaishaan03.github.io"
+baseurl: ""
+markdown: kramdown
+permalink: /:title/
+social_links:
+  github: guptaishaan03
+  linkedin: ishaanguptasbu
+header_pages:
+  - about.md
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag

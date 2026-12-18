@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 340" font-family="Verdana, sans-serif">
+  <style>
+    .box { fill:#fdfdf8; stroke:#2b2b2b; stroke-width:2; }
+    .off { fill:#eef4fb; } .on { fill:#fdf1e7; } .fs { fill:#eaf7ea; stroke:#2e7d32; }
+    .t { font-size:16px; font-weight:bold; fill:#1a1a1a; text-anchor:middle; }
+    .s { font-size:12.5px; fill:#555; text-anchor:middle; }
+    .h { font-size:15px; font-weight:bold; text-anchor:middle; }
+    .a { stroke:#2b2b2b; stroke-width:2; fill:none; marker-end:url(#ah); }
+  </style>
+  <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2b2b2b"/></marker></defs>
+
+  <text class="h" x="225" y="24" fill="#2b5ea7">OFFLINE — batch (hours to days)</text>
+  <rect class="box off" x="20" y="40" width="120" height="58" rx="10"/><text class="t" x="80" y="66">Data Lake</text><text class="s" x="80" y="84">HDFS</text>
+  <rect class="box off" x="180" y="40" width="120" height="58" rx="10"/><text class="t" x="240" y="66">Spark</text><text class="s" x="240" y="84">Hive SQL jobs</text>
+  <rect class="box off" x="340" y="40" width="150" height="58" rx="10"/><text class="t" x="415" y="66">Batch features</text><text class="s" x="415" y="84">training + bulk prediction</text>
+  <path class="a" d="M140,69 L178,69"/><path class="a" d="M300,69 L338,69"/>
+  <text class="s" x="255" y="122">e.g. 7-day average prep time, long-term demand</text>
+
+  <text class="h" x="715" y="24" fill="#b3541e">ONLINE — streaming (milliseconds)</text>
+  <rect class="box on" x="530" y="40" width="110" height="58" rx="10"/><text class="t" x="585" y="66">Kafka</text><text class="s" x="585" y="84">live events</text>
+  <rect class="box on" x="675" y="40" width="110" height="58" rx="10"/><text class="t" x="730" y="66">Samza</text><text class="s" x="730" y="84">stream compute</text>
+  <rect class="box on" x="820" y="40" width="110" height="58" rx="10"/><text class="t" x="875" y="66">Cassandra</text><text class="s" x="875" y="84">low-latency store</text>
+  <path class="a" d="M640,69 L673,69"/><path class="a" d="M785,69 L818,69"/>
+  <text class="s" x="730" y="122">e.g. prep time in the last hour, driver just went online</text>
+
+  <path class="a" d="M415,98 L415,180 L400,215"/>
+  <path class="a" d="M875,98 L875,180 L540,215"/>
+  <rect class="box fs" x="330" y="218" width="280" height="62" rx="10"/>
+  <text class="t" x="470" y="244">FEATURE STORE</text>
+  <text class="s" x="470" y="264">one canonical feature, defined once, reused by every team</text>
+  <path class="a" d="M470,280 L470,306"/>
+  <text class="t" x="470" y="328">Models read the same features in training and in production</text>
+</svg>
