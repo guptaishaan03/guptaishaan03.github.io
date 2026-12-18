@@ -10,6 +10,7 @@ social_links:
   github: guptaishaan03
   linkedin: ishaanguptasbu
 header_pages:
+  - articles.md
   - about.md
 plugins:
   - jekyll-feed

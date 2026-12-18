@@ -3,6 +3,8 @@ layout: post
 title: "Decoding Michelangelo: Uber's Machine Learning Platform"
 date: 2025-09-16
 categories: mlops
+thumbnail: /assets/thumbnails/uber.svg
+image: /assets/thumbnails/uber.svg
 ---
 
 *By Ishaan Gupta — originally published September 2025, rebuilt with diagrams and video references.*
