@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 210" font-family="Verdana, sans-serif">
+  <rect width="400" height="210" fill="#052e16"/>
+  <path d="M200 28 L268 52 V105 C268 148 238 172 200 186 C162 172 132 148 132 105 V52 Z" fill="none" stroke="#4ade80" stroke-width="6"/>
+  <path d="M168 105 L190 127 L234 82" fill="none" stroke="#4ade80" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="200" y="160" text-anchor="middle" font-size="15" fill="#bbf7d0"></text>
+</svg>
