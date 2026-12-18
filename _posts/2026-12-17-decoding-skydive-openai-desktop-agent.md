@@ -170,6 +170,20 @@ I didn't just want to write about this — I've been building my own version, to
 
 **The loop and the gates are the product. The model is a component.** Skydive's architecture says the same thing at a billion-dollar scale.
 
+## Try the open-source version: Bob
+
+Don't have Skydive access — or want to see the harness idea without the walled garden? **Bob the Notchling** is the open-source alternative, and it's a genuinely good resource:
+
+- **What it is** — a free, MIT-licensed agent that lives in your Mac's notch and uses your Mac for you
+- **Your model, your choice** — Claude, Gemini, or a local model via Ollama / LM Studio; Skydive gives you OpenAI's model only
+- **Same safety shape** — it acts with its own cursor while you watch, and asks **Allow / Cancel** before anything consequential
+- **Local ears** — speech recognition runs on your Mac (Apple's built-in), no audio leaves the machine
+- **Honest limits** — it's early: Apple Silicon only, and the download isn't notarized yet
+
+Get it: [github.com/Souravdey777/notchling](https://github.com/Souravdey777/notchling) · [notchling.souravdey.space](https://notchling.souravdey.space)
+
+Bob is also the proof of this article's prediction section: Skydive shipped on a Monday, and the open-source harness clones were already appearing within days. **The model is rented. The harness is the product — and now it's a product anyone can fork.**
+
 ## Read next
 
 - OpenAI — [Computer-Using Agent](https://openai.com/index/computer-using-agent/) (the CUA research post behind Operator)
