@@ -11,6 +11,11 @@ excerpt: "Anti-money-laundering teams drown in alerts that are 90%+ false. I bui
 
 I built an AI agent for it: the [AML Investigation Agent](https://github.com/guptaishaan03/AML_Investigation_Agent). Not to "disrupt" anything — to *learn* the industry from the inside. This article is what the research and the building taught me: how the business process actually works, who the people in it are, what a normal day looks like, where AI genuinely fits, and what I got wrong before I got it right.
 
+> **⏱ The 30-second brief**
+> **What it is:** an investigation agent that assembles AML cases, computes the findings, and drafts the narrative — and never makes the SAR call. A human does.
+> **Core techniques:** deterministic policy *decides*, the LLM only *narrates* (and every claim is machine-checked) · findings are computed from the ledger, never narrated · evaluation with asymmetric costs — a missed escalation priced at 4× a false alarm.
+> **Steal this for your system:** split every AI system into what must be *correct* (put it in code) and what may be *probabilistic* (let the model do it) — and score your evals with the real-world price of each error type, not plain accuracy.
+
 ## The problem, in numbers
 
 | Fact | Number | Source |

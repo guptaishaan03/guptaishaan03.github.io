@@ -13,6 +13,11 @@ When your Uber app says **"Driver arriving in 3 minutes,"** that number is not G
 
 Uber's answer is **Michelangelo**, its ML-as-a-service platform: the system that makes sure the right data flows in, the right models get trained, and the right predictions reach your phone in time. This article breaks down how it works, step by step — and what it teaches anyone building ML systems today.
 
+> **⏱ The 30-second brief**
+> **What it is:** Uber's ML platform — one paved road from raw data to production predictions, shared by every team.
+> **Core techniques:** one feature store fed by *dual pipelines* (batch + streaming) so training and serving use identical features · a standardized 6-step lifecycle · monitoring wired back into retraining.
+> **Steal this for your system:** if training and serving compute features differently, your model is lying in production. And make the right way the *easy* way — a platform beats heroics.
+
 ## The problem: ML before the platform
 
 Before 2015, Uber was growing explosively — new cities, new products — but its ML work was fragmented in ways that will sound familiar to anyone who has shipped models:

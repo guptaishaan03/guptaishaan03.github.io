@@ -25,6 +25,11 @@ On **December 14, 2026**, OpenAI put them together and shipped **Skydive**. In i
 
 **The interface is no longer the app. It's the conversation.**
 
+> **⏱ The 30-second brief**
+> **What it is:** a desktop agent inside ChatGPT for Mac — voice in, a live stream of your screen, and it clicks and types while you watch.
+> **Core techniques:** *stream* perception instead of polling screenshots · speculate on half-finished instructions, prune when the full context lands · the harness owns state, verification and gates — the model is one layer of six.
+> **Steal this for your system:** route models per step (cheap and fast for the loop, frontier only for hard calls) — and put a human gate plus a kill switch on anything irreversible.
+
 ## What Skydive is, in one paragraph
 
 **Skydive is a desktop agent.** It lives in the ChatGPT desktop app on macOS, sees your entire screen as a **live video stream**, listens to streamed voice (or reads typed instructions), and operates your apps with a virtual cursor and keyboard — starting on the first step *while you are still describing the task*. It can also **guide instead of act**: drawing circles, arrows and notes on an overlay above your apps. Underneath is **GPT-6.1 Terra** — the same model behind OpenAI's existing computer use. Skydive is not a new model. **It is new software around the model. That software is the story.**
